@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+
+# ML artifacts (большие файлы)
+ml-service/artifacts/
+ml-service/bert-base-uncased/
+ml-service/__pycache__/
+ml-service/.cache/
+
+# Environment
+.env
