@@ -38,7 +38,7 @@ class DatasetStats:
 
     def fit(self, df):
         """Вычисление статистик на тренировочных данных"""
-        print("📊 Вычисление статистик датасета...")
+        print("Вычисление статистик датасета...")
 
         # Runtime
         if 'runtime' in df.columns:
@@ -136,7 +136,7 @@ class DatasetStats:
         if 'has_major_award' in df.columns:
             self.award_stats['has_major_award_prob'] = df['has_major_award'].mean()
 
-        print(f"✅ Статистики вычислены:")
+        print(f"Статистики вычислены:")
         print(f"  • Runtime median: {self.runtime_median:.0f} мин")
         print(f"  • Budget median: ${self.budget_median:,.0f}")
         print(f"  • Top genres: {len(self.top_genres)}")
@@ -149,14 +149,14 @@ class DatasetStats:
         """Сохранение статистик"""
         with open(path, 'wb') as f:
             pickle.dump(self, f)
-        print(f"✅ Статистики сохранены в {path}")
+        print(f"Статистики сохранены в {path}")
 
     def load(self, path):
         """Загрузка статистик"""
         with open(path, 'rb') as f:
             stats = pickle.load(f)
         self.__dict__.update(stats.__dict__)
-        print(f"✅ Статистики загружены из {path}")
+        print(f"Статистики загружены из {path}")
         return self
     
 
@@ -191,10 +191,7 @@ class DeepNeuralNetwork(nn.Module):
     def forward(self, x):
         return self.network(x).squeeze()
 
-print("✅ Класс DeepNeuralNetwork готов")
-
-
-
+print("Класс DeepNeuralNetwork готов")
 
 
 class ImprovedDataPreprocessor:
@@ -236,7 +233,7 @@ class ImprovedDataPreprocessor:
         self._svd_fitted = False
         self._poly_fitted = False
 
-        print(f"✅ Препроцессор инициализирован, устройство: {self.device}")
+        print(f"Препроцессор инициализирован, устройство: {self.device}")
 
     def load_and_preprocess(self, file_path, sample_size=None, mode='train'):
         """Загрузка и первичная предобработка"""
@@ -247,7 +244,7 @@ class ImprovedDataPreprocessor:
         else:
             df = pd.read_csv(file_path)
 
-        print(f"✅ Загружено {len(df)} записей")
+        print(f"Загружено {len(df)} записей")
 
         if mode == 'train':
             df = self._clean_data_train(df)
@@ -258,7 +255,7 @@ class ImprovedDataPreprocessor:
 
     def _clean_data_train(self, df):
         """Очистка данных в режиме обучения (вычисляем статистики)"""
-        print("🛠️ Очистка данных (режим обучения)...")
+        print("Очистка данных (режим обучения)...")
 
         # Переименовываем колонки
         column_mapping = {
@@ -341,7 +338,7 @@ class ImprovedDataPreprocessor:
         # Заполняем пропуски с использованием вычисленных статистик
         df = self._fill_missing_with_stats(df)
 
-        print("✅ Очистка данных завершена")
+        print("Очистка данных завершена")
         return df
 
     def _clean_data_inference(self, df):
@@ -411,7 +408,7 @@ class ImprovedDataPreprocessor:
         df['has_major_award'] = self.dataset_stats.award_stats['has_major_award_prob']
         df['award_score'] = df['oscar_wins'] * 2 + df['total_nominations'] * 0.5 + df['has_major_award'] * 3
 
-        print("✅ Очистка данных в режиме инференса завершена")
+        print("Очистка данных в режиме инференса завершена")
         return df
 
     def _convert_runtime(self, series):
@@ -732,7 +729,7 @@ class ImprovedDataPreprocessor:
                   use_bert=False использует ТОЛЬКО TF-IDF + SVD для текста
         """
         print("\n" + "="*60)
-        print("🔧 ПОДГОТОВКА ПРИЗНАКОВ")
+        print("ПОДГОТОВКА ПРИЗНАКОВ")
         print("="*60)
 
         # Удаляем пост-релизные признаки
@@ -835,7 +832,7 @@ class ImprovedDataPreprocessor:
         y = df['imdb_rating'].values if 'imdb_rating' in df.columns else None
 
         print("\n" + "-"*60)
-        print("📊 ИТОГО ПРИЗНАКОВ:")
+        print("ИТОГО ПРИЗНАКОВ:")
         for name in feature_names:
             print(f"  • {name}")
         print(f"\n  • ВСЕГО: {X.shape[1]} признаков")
@@ -879,7 +876,7 @@ class ImprovedDataPreprocessor:
                 'poly_fitted': self._poly_fitted
             }, f)
 
-        print("✅ Все препроцессоры сохранены")
+        print("Все препроцессоры сохранены")
 
     def load_preprocessors(self):
         """Загрузка препроцессоров"""
@@ -918,5 +915,5 @@ class ImprovedDataPreprocessor:
             self._tfidf_languages_fitted = state['tfidf_languages_fitted']
             self._svd_fitted = state['svd_fitted']
 
-        print("✅ Все препроцессоры загружены")
+        print("Все препроцессоры загружены")
         return self
