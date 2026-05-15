@@ -63,7 +63,7 @@ func (h *PredictionHandler) GetProjectPredictions(c *gin.Context) {
         return
     }
 
-    predictions, err := h.predictionUsecase.GetProjectPredictions(userID.(uint), uint(projectID))
+    predictions, err := h.predictionUsecase.GetProjectPredictions(uint(projectID), userID.(uint))
     if err != nil {
         c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
         return
